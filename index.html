@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Math in JavaScript</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px; color:#222 }
+    h1 { font-size:18px; }
+    .section { margin: 18px 0 28px 0 }
+    .boxed { padding:12px 18px; }
+    .row { display:flex; align-items:center; gap:8px; margin:8px 0 }
+    label { white-space:nowrap; }
+    input[type=text] { width:220px; padding:6px; }
+    select { padding:6px; }
+    button { margin-top:8px; padding:6px 10px }
+    #result, #result2 { margin-top:8px; }
+  </style>
+</head>
+<body>
+  
+
+  <div class="section boxed">
+    <div class="row">
+      <label>First Number:</label>
+      <input id="a" type="text" inputmode="numeric" />
+      <select id="op">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="/">/</option>
+        <option value="*">*</option>
+      </select>
+      <label>Second Number:</label>
+      <input id="b" type="text" inputmode="numeric" />
+    </div>
+    <button id="solve">Solve</button>
+    <div id="result" aria-live="polite"></div>
+  </div>
+
+  
+ 
+
+  
+
+  <script>
+    function compute(x, op, y) {
+      if (isNaN(x) || isNaN(y)) return null;
+      switch(op) {
+        case '+': return x + y;
+        case '-': return x - y;
+        case '*': return x * y;
+        case '/': return y === 0 ? 'Error (divide by zero)' : x / y;
+        default: return null;
+      }
+    }
+
+    function showResult(aId, opId, bId, outId) {
+      const aRaw = document.getElementById(aId).value.trim();
+      const bRaw = document.getElementById(bId).value.trim();
+      if (aRaw === '' || bRaw === '') {
+        // show a prompt when inputs are empty
+        document.getElementById(outId).textContent = 'Please enter both numbers.';
+        return;
+      }
+      const a = parseFloat(aRaw);
+      const b = parseFloat(bRaw);
+      const op = document.getElementById(opId).value;
+      const res = compute(a, op, b);
+      document.getElementById(outId).textContent = (res === null) ? '' : 'Result: ' + res;
+    }
+
+    document.getElementById('solve').addEventListener('click', function(){
+      showResult('a','op','b','result');
+    });
+
+    document.getElementById('solve2').addEventListener('click', function(){
+      showResult('a2','op2','b2','result2');
+    });
+  </script>
+</body>
+</html>
